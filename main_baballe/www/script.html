@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+  <!-- Basic Page Needs
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta charset="utf-8">
+  <title>Baballe - Script</title>
+  <meta name="description" content="Dashboard du projet baballe MoT">
+  <meta name="author" content="Patrice Vieyra - 2016">
+  <!-- <link rel="icon" type="image/png" href="favicon.ico" /> -->
+
+  <!-- Mobile Specific Metas
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CSS
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
+
+  <link rel="stylesheet" type="text/css" href="style.css">
+
+  <!-- Fichiers Javascript
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <!-- <script type="text/javascript" src="jquery.js"></script> -->
+  <script type="text/javascript" src="script.js"></script>
+
+</head>
+<body onload="launchJsonRequest()">
+  <!-- <body> -->
+
+  <!-- Primary Page Layout
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <!-- Dashboard Page Layout
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <div class="section modifier" id="modifier">
+    <h1>baballe - MoT</h1>
+    <div class="container" id = "div_form">
+      <h3 class="section-heading">Script</h3>
+      <div class="row">
+        <div = "one-half column">
+          <label for="baballe_state_number">Nombre d'états</label>
+          <input type="text" value="1"  id="baballe_state_number">
+        </div>
+        <div = "one-half column">
+          <a id = "baballe_state_number_button" class="button button-primary" href="#">Ok</a>
+        </div>
+      </div>
+        <form id="modifier_script">
+          <div class="row">
+            <div class="three columns">
+              <label for="baballe_state_id">Numéro de l'état</label>
+              <input type="text" class="u-full-width" value="1" readonly id="baballe_state_id">
+            </div>
+            <div class="three columns">
+              <label for="baballe_state_delay">Delai (en ms)</label>
+              <input type="text" class="u-full-width" id="baballe_state_delay">
+            </div>
+            <div class="three columns">
+              <label for="baballe_state_time">Temps (en ms)</label>
+              <input type="text" class="u-full-width" id="baballe_state_time">
+            </div>
+            <div class="three columns">
+              <label for="baballe_state_color">Etat</label>
+              <select class="u-full-width" id="baballe_state_color">
+                <option value="OFF">OFF</option>
+                <option value="RED">RED</option>
+                <option value="GREEN">GREEN</option>
+                <option value="BLUE">BLUE</option>
+                <option value="YELLOW">YELLOW</option>
+                <option value="CYAN">CYAN</option>
+                <option value="PINK">PINK</option>
+                <option value="WHITE">WHITE</option>
+                <option value="PURPLE">PURPLE</option>
+                <option value="ORANGE">ORANGE</option>
+              </select>
+            </div>
+          </div>
+          <input class="button-primary" type="submit" value="Modifier">
+        </form>
+
+      </div>
+    </div>
+    <!-- End Document
+    –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  </body>
+  </html>
