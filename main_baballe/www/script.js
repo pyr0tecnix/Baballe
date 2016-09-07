@@ -1,4 +1,7 @@
 /*Au chargement de la page on récupère les données*/
+
+/*Ces deux variables permettent de caluculer
+le nombred d'états à ajouter ou supprimer*/
 var nombreEtatSave = 1;
 var nombreEtatCourrant = 0;
 
@@ -62,12 +65,15 @@ function setFormDisplay(debut, nombreEtat) {
     _divId_class.value = "three columns";
     _divId.setAttributeNode(_divId_class);
     /*On ajoute les éléments à la classe*/
+
+    /*Numéro de l'état*/
     var _html = "<label for=\"baballe_state_id\">Numéro de l'état</label>";
     _html += "<input type=\"text\" class=\"u-full-width\" value=\"" + cpt + "\" readonly id=\"baballe_state_id\">";
     _divId.innerHTML = _html;
     _divRowForm.appendChild(_divId);
     _form.appendChild(_divRowForm);
 
+    /*Délai avant activation*/
     var _divDelay_class = document.createAttribute("class");
     _divDelay_class.value = "three columns";
     _divDelay.setAttributeNode(_divDelay_class);
@@ -77,6 +83,7 @@ function setFormDisplay(debut, nombreEtat) {
     _divRowForm.appendChild(_divDelay);
     _form.appendChild(_divRowForm);
 
+    /*Durée de l'activation*/
     var _divTime_class = document.createAttribute("class");
     _divTime_class.value = "three columns";
     _divTime.setAttributeNode(_divTime_class);
@@ -86,6 +93,7 @@ function setFormDisplay(debut, nombreEtat) {
     _divRowForm.appendChild(_divTime);
     _form.appendChild(_divRowForm);
 
+    /*Couleur à activer*/
     var _divColor_class = document.createAttribute("class");
     _divColor_class.value = "three columns";
     _divColor.setAttributeNode(_divColor_class);
@@ -103,9 +111,14 @@ function setFormDisplay(debut, nombreEtat) {
     _html += "<option value=\"ORANGE\">ORANGE</option></select>";
     _divColor.innerHTML = _html;
     _divRowForm.appendChild(_divColor);
-    /*On ajoute les lignes au formulaire*/
     _form.appendChild(_divRowForm);
   }
+  /*Bouton de validation du formulaire*/
+  _html = "<input class=\"button-primary\" type=\"submit\" value=\"Enregistrer\">";
+  var _submit = document.createElement("submit");
+  _submit.innerHTML = _html;
+  _submit.type = "submit";
+  _form.appendChild(_submit);
   console.log(_form);
 }
 
