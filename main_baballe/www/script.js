@@ -50,25 +50,6 @@ function supprimerEtat() {
 function setFormDisplay(debut, nombreEtat, firstCall) {
   console.log("STACK - setFormDisplay");
   var _form = document.querySelector("#modifier_script");
-  console.log(nombreEtat);
-
-  /*On supprime le bouton de validation du formulaire*/
-  // var _submitParentNode = document.querySelector("#modifier_script").parentNode;
-  // var _submit = document.getElementById("submit_form");
-  // _submitParentNode.removeChild(_submit);
-
-  /*Bouton de validation du formulaire qu'on ajoute uniquement au premier appel*/
-  // if(firstCall) {
-  //   _submit = document.createElement("submit");
-  //   _html = "<input id = \"submit_form\" class=\"button-primary\" type=\"submit\" value=\"Enregistrer\">";
-  //   _submit.innerHTML = _html;
-  //   _submit.type = "submit";
-  //   _form.appendChild(_submit);
-  // }
-  // else {
-  //   _submit = document.querySelector("#submit_form");
-  //   console.log(_submit);
-  // }
 
   /*On ajoute les variables d'états*/
   for(cpt = debut; cpt < nombreEtat; cpt++) {
@@ -142,12 +123,6 @@ function setFormDisplay(debut, nombreEtat, firstCall) {
     _form.insertBefore(_divRowForm, _form.firstChild);
 
   }
-  /*On ajoute le bouton de validation du formulaire*/
-    // _submit = document.createElement("submit");
-    // _html = "<input id = \"submit_form\" class=\"button-primary\" type=\"submit\" value=\"Enregistrer\">";
-    // _submit.innerHTML = _html;
-    // _submit.type = "submit";
-    // _form.appendChild(_submit);
 
   console.log(_form);
 }
@@ -161,29 +136,51 @@ function formEnregistrerScript() {
   formData["baballe_script_name"] = slugify(document.querySelector("#baballe_script_name").value);
   formData["baballe_script_loop"] = document.querySelector("#baballe_script_loop").value;
   formData["baballe_state_number"] = document.querySelector("#baballe_state_number").value;
-  var _etat = [];
+  var _etatDict = {};
+  var _etat = {};
 
-  /*_form.length - 1 pour ne pas traiter le submit qui est le dernier élément du formulaire*/
-  for(cpt = 0; cpt < _form.length - 1; cpt++) {
-    if(_form.elements[cpt].type == "select-one") {
-      if(_form.elements[cpt].id.indexOf("baballe_type") > -1) {
-        _etat[nombreEtatCourrant] = _form.elements[cpt].selectedIndex.toString();
+  /*On parcourt toutes les lignes */
+  for (cpt_rows = 0; cpt_rows < _form.querySelectorAll("div.row").length; cpt_rows++){
+    var _row = _form.querySelectorAll("div.row")[cpt_rows];
+    _etat = {};
+    /*On parcourt tout les divs de la ligne*/
+    for(cpt_divs = 0; cpt_divs < _row.querySelectorAll("div").length; cpt_divs++){
+      var _div = _row.querySelectorAll("div")[cpt_divs];
+      /*On parcourt tout les éléments*/
+      for(cpt_element = 0; cpt_element < _div.childNodes.length; cpt_element++){
+          if(_div.childNodes[cpt_element].type == "select-one") {
+            _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].value;
+          }
+          if(_div.childNodes[cpt_element].type == "text") {
+            _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].value;
+          }
+        }
       }
-      else{
-        _etat[nombreEtatCourrant] = _form.elements[cpt].value;
-      }
+       _etatDict["state_" + cpt_rows] = _etat;
     }
-    else if (_form.elements[cpt].type == "checkbox") {
-      _etat[nombreEtatCourrant] = _form.elements[cpt].value == "on" ? 1 : 0;
-    }
-    else {
-      _etat[nombreEtatCourrant] = _form.elements[cpt].value;
-    }
+    console.log(_etatDict);
+    formData["etats"] = _etatDict;
+    console.log(formData);
+    console.log(JSON.stringify(formData));
+
   }
-  formData["baballe_script_etat"] = _etat;
-  console.log(formData);
-  // sendJsonToBaballe(JSON.stringify(formData));
-}
+  /*_form.length - 1 pour ne pas traiter le submit qui est le dernier élément du formulaire*/
+  // for(cpt = 0; cpt < _form.length - 1; cpt++) {
+  //   var _etat = [];
+  //   if(_form.elements[cpt].type == "select-one") {
+  //     _etat.push(_form.elements[cpt].id, _form.elements[cpt].value);
+  //   }
+  //   else {
+  //     _etat.push(_form.elements[cpt].id, _form.elements[cpt].value);
+  //   }
+  //   console.log(_etat);
+  //   _etatDict.push("state_" + cpt, "_etat");
+  // }
+  // console.log(_etatDict);
+  // // formData["baballe_script_etat"] = _etat;
+  // console.log(formData);
+  // // sendJsonToBaballe(JSON.stringify(formData));
+// }
 
 /*Fonction d'instanciation de l'objet XMLHttpRequest*/
 function getXMLHttpRequest() {
@@ -214,9 +211,14 @@ function slugify(text)
     text = "defaut";
   }
   return text.toString().toLowerCase()
-  .replace(/\s+/g, '-')           // Replace spaces with -
-  .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-  .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-  .replace(/^-+/, '')             // Trim - from start of text
-  .replace(/-+$/, '');            // Trim - from end of text
+  .replace(/\s+/g, '-')
+  .replace(/\-\-+/g, '-')
+  .replace(/^-+/, '')
+  .replace(/-+$/, '')
+  .replace(/[ÀÁÂÃÄÅ]/g,"A")
+  .replace(/[àáâãäå]/g,"a")
+  .replace(/[ÈÉÊË]/g,"E")
+  .replace(/[éêèë]/g,"e")
+  .replace(/[ÏÎ]/g,"I")
+  .replace(/[îï]/g,"i");
 }
