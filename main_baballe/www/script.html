@@ -37,19 +37,22 @@
     <div class="container">
       <h3 class="section-heading">Script</h3>
       <div class="row">
-        <div class = "one-half column">
+        <div class = "one-third column">
           <label for="baballe_script_name">Nom du script</label>
           <input type="text" class="u-full-width" id="baballe_script_name">
         </div>
-        <div class = "one-half column">
-          <label for="baballe_script_loop">Loop</label>
-          <select class="u-full-width" id="baballe_script_loop">        </div>
-            <option value = "0">Non</option>
-            <option value = "1">Manuel</option>
-            <option value = "2">Automatique</option>
+        <div class = "one-third column">
+          <label for="baballe_script_mode">Mode</label>
+          <select class="u-full-width" id="baballe_script_mode">
+            <option value = "0">Manuel</option>
+            <option value = "1">Automatique</option>
           </select>
-      </div>
         </div>
+        <div class = "one-third column">
+            <label for="baballe_script_loop">Exécuter le script en boucle</label>
+            <input type="checkbox" id="baballe_script_loop" value = "0">
+        </div>
+      </div>
       <div class="row">
         <div = "one-half column">
           <label for="baballe_state_number">Nombre d'états</label>
