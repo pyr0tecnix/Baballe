@@ -22,11 +22,22 @@ function launchJsonRequest() {
     }
     ancienNombreEtat = nouveauNombreEtat;
   });
+  /*Ajout d'un listener pour gérer la soumission du formulaire*/
   var _form = document.querySelector("#modifier_script");
   _form.addEventListener("submit", function(event){
     /*Annule la soumission classique du formulaire*/
     event.preventDefault();
     formEnregistrerScript();
+  });
+  /*Ajout d'un listener pour l'exportation du script*/
+  var _exportButton = document.querySelector("#export_script");
+  _exportButton.addEventListener("click", function(event){
+    exportScript();
+  });
+  /*Ajout d'un listener pour l'importation du script*/
+  var _importButton = document.querySelector("#import_script");
+  _importButton.addEventListener("click", function(event){
+    importScript();
   });
 }
 
@@ -161,8 +172,43 @@ function formEnregistrerScript() {
     formData["etats"] = _etatDict;
     console.log(formData);
     console.log(JSON.stringify(formData));
-
+    return JSON.stringify(formData);
   }
+
+function exportScript() {
+  console.log("STACK - exportScript");
+  var blob = new Blob([formEnregistrerScript()], {type: "application/json"});
+  var url  = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", slugify("Baballe_script_" + new Date().toDateString()));
+  document.body.appendChild(link); // Required for FF
+
+  link.click();
+}
+
+function importScript() {
+  console.log("STACK - importScript");
+
+}
+
+function slugify(text)
+{
+  if (text == "") {
+    text = "defaut";
+  }
+  return text.toString().toLowerCase()
+  .replace(/\s+/g, '-')
+  .replace(/\-\-+/g, '-')
+  .replace(/^-+/, '')
+  .replace(/-+$/, '')
+  .replace(/[ÀÁÂÃÄÅ]/g,"A")
+  .replace(/[àáâãäå]/g,"a")
+  .replace(/[ÈÉÊË]/g,"E")
+  .replace(/[éêèë]/g,"e")
+  .replace(/[ÏÎ]/g,"I")
+  .replace(/[îï]/g,"i");
+}
 
 /*Fonction d'instanciation de l'objet XMLHttpRequest*/
 function getXMLHttpRequest() {
