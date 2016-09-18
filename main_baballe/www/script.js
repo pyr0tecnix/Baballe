@@ -1,5 +1,7 @@
 /*Au chargement de la page on récupère les données*/
 
+
+/*TODO : Ajouter la possibilité de chaîner les états*/
 /*Ces deux variables permettent de caluculer
 le nombred d'états à ajouter ou supprimer*/
 var ancienNombreEtat = 1;
@@ -82,7 +84,7 @@ function setFormDisplay(debut, nombreEtat) {
     var _divDelay_class = document.createAttribute("class");
     _divDelay_class.value = "three columns";
     _divDelay.setAttributeNode(_divDelay_class);
-    _html = "<label for=\"baballe_state_delay\">Delai (en ms)</label>";
+    _html = "<label for=\"baballe_state_delay\">Délai (en ms)</label>";
     _html += "<input type=\"text\" class=\"u-full-width\" id=\"baballe_state_delay\" value = 0>";
     _divDelay.innerHTML = _html;
     _divRowForm.appendChild(_divDelay);
@@ -93,7 +95,7 @@ function setFormDisplay(debut, nombreEtat) {
     var _divTime_class = document.createAttribute("class");
     _divTime_class.value = "three columns";
     _divTime.setAttributeNode(_divTime_class);
-    _html = "<label for=\"baballe_state_time\">Temps (en ms)</label>";
+    _html = "<label for=\"baballe_state_time\">Fondu (en ms)</label>";
     _html += "<input type=\"text\" class=\"u-full-width\" id=\"baballe_state_time\" value = 0>";
     _divTime.innerHTML = _html;
     _divRowForm.appendChild(_divTime);
@@ -131,9 +133,7 @@ function formEnregistrerScript() {
   var date = new Date();
 
   formData["date_fichier_config"] = date.toDateString();
-  formData["baballe_script_name"] = slugify(document.querySelector("#baballe_script_name").value);
-  formData["baballe_script_mode"] = document.querySelector("#baballe_script_mode").value;
-  formData["baballe_script_loop"] = document.querySelector("#baballe_script_loop").checked == true ? "1" : "0";
+  formData["baballe_script_name"] = "script";
   formData["baballe_state_number"] = document.querySelector("#baballe_state_number").value;
   var _etatDict = {};
   var _etat = {};
@@ -185,22 +185,4 @@ function getXMLHttpRequest() {
   }
 
   return xhr;
-}
-
-function slugify(text)
-{
-  if (text == "") {
-    text = "defaut";
-  }
-  return text.toString().toLowerCase()
-  .replace(/\s+/g, '-')
-  .replace(/\-\-+/g, '-')
-  .replace(/^-+/, '')
-  .replace(/-+$/, '')
-  .replace(/[ÀÁÂÃÄÅ]/g,"A")
-  .replace(/[àáâãäå]/g,"a")
-  .replace(/[ÈÉÊË]/g,"E")
-  .replace(/[éêèë]/g,"e")
-  .replace(/[ÏÎ]/g,"I")
-  .replace(/[îï]/g,"i");
 }
