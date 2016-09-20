@@ -144,7 +144,6 @@ function formEnregistrerScript() {
   var date = new Date();
 
   formData["date_fichier_config"] = date.toDateString();
-  formData["baballe_script_name"] = "script";
   formData["baballe_state_number"] = document.querySelector("#baballe_state_number").value;
   var _etatDict = {};
   var _etat = {};
@@ -159,7 +158,7 @@ function formEnregistrerScript() {
       /*On parcourt tout les éléments*/
       for(cpt_element = 0; cpt_element < _div.childNodes.length; cpt_element++){
           if(_div.childNodes[cpt_element].type == "select-one") {
-            _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].value;
+            _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].selectedIndex;
           }
           if(_div.childNodes[cpt_element].type == "text") {
             _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].value;
