@@ -5,7 +5,7 @@
   <!-- Basic Page Needs
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta charset="utf-8">
-  <title>Baballe - Menu</title>
+  <title>Baballe - Script</title>
   <meta name="description" content="Dashboard du projet baballe MoT">
   <meta name="author" content="Patrice Vieyra - 2016">
   <!-- <link rel="icon" type="image/png" href="favicon.ico" /> -->
@@ -22,7 +22,7 @@
   <!-- Fichiers Javascript
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <!-- <script type="text/javascript" src="jquery.js"></script> -->
-  <script type="text/javascript" src="baballe.js"></script>
+  <script type="text/javascript" src="script.js"></script>
 
 </head>
 <body onload="launchJsonRequest()">
@@ -35,8 +35,21 @@
   <div class="section modifier" id="modifier">
     <h1>baballe - MoT</h1>
     <div class="container">
-      <a class="button button-primary" href="configuration.html">Configurer</a>
-      <a class="button button-primary" href="script.html">Script</a>
+      <h3 class="section-heading">Script</h3>
+      <div class="row">
+        <div = "one-half column">
+          <label for="baballe_state_number">Nombre d'états</label>
+          <input type="text" value="1"  id="baballe_state_number">
+        </div>
+        <div = "one-half column">
+          <a id = "baballe_state_number_button" class="button button-primary" href="#">Ok</a>
+        </div>
+      </div>
+      <form id="modifier_script">
+        <input id = "submit_form" class="button-primary" type="submit" value="Uploader">
+        <a id = "import_script" class="button button-primary" href="#">Importer</a>
+        <a id = "export_script" class="button button-primary" href="#">Exporter</a>
+      </form>
     </div>
   </div>
   <!-- End Document
