@@ -47,9 +47,10 @@
       </div>
       <form id="modifier_script">
         <input id = "submit_form" class="button-primary" type="submit" value="Uploader">
-        <a id = "import_script" class="button button-primary" href="#">Importer</a>
-        <a id = "export_script" class="button button-primary" href="#">Exporter</a>
       </form>
+      <input class="button-primary" type="file" id = "hiddenfile" style="display:none;" onchange="importScript(this.files)">
+      <input id = "import_script" class="button-primary" type="button" value="Importer"/>
+      <input id = "export_script" value = "Exporter" type="button" class="button button-primary"/>
     </div>
   </div>
   <!-- End Document

@@ -3,12 +3,14 @@
 
 /*TODO : Ajouter la possibilité de chaîner les états*/
 /*Ces deux variables permettent de caluculer
-le nombred d'états à ajouter ou supprimer*/
+le nombre d'états à ajouter ou supprimer*/
 var ancienNombreEtat = 1;
 var nouveauNombreEtat = 1;
 
 function launchJsonRequest() {
   console.log("STACK - launchJsonRequest");
+  /*Récupération du script*/
+  getData("script");
   setFormDisplay(0, 1);
   /*Ajout d'un listener sur la modification du nombre d'état*/
   var _textBoxNumberState = document.querySelector("#baballe_state_number_button");
@@ -37,6 +39,8 @@ function launchJsonRequest() {
   /*Ajout d'un listener pour l'importation du script*/
   var _importButton = document.querySelector("#import_script");
   _importButton.addEventListener("click", function(event){
+    event.preventDefault();
+    document.querySelector("#hiddenfile").click();
     importScript();
   });
 }
@@ -85,7 +89,7 @@ function setFormDisplay(debut, nombreEtat) {
     /*Numéro de l'état*/
     var _html = "<label for=\"baballe_state_id\">Numéro de l'état</label>";
     /*On ajoute 1 pour l'affichage*/
-     _html += "<input type=\"text\" class=\"u-full-width\" value=\"" + (parseInt(cpt) + 1).toString() + "\" readonly id=\"baballe_state_id\">";
+    _html += "<input type=\"text\" class=\"u-full-width\" value=\"" + (parseInt(cpt) + 1).toString() + "\" readonly id=\"baballe_state_id\">";
     _divId.innerHTML = _html;
     _divRowForm.appendChild(_divId);
     _form.appendChild(_divRowForm);
@@ -157,22 +161,22 @@ function formEnregistrerScript() {
       var _div = _row.querySelectorAll("div")[cpt_divs];
       /*On parcourt tout les éléments*/
       for(cpt_element = 0; cpt_element < _div.childNodes.length; cpt_element++){
-          if(_div.childNodes[cpt_element].type == "select-one") {
-            _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].selectedIndex;
-          }
-          if(_div.childNodes[cpt_element].type == "text") {
-            _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].value;
-          }
+        if(_div.childNodes[cpt_element].type == "select-one") {
+          _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].selectedIndex;
+        }
+        if(_div.childNodes[cpt_element].type == "text") {
+          _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].value;
         }
       }
-       _etatDict[cpt_rows] = _etat;
     }
-    console.log(_etatDict);
-    formData["etats"] = _etatDict;
-    console.log(formData);
-    console.log(JSON.stringify(formData));
-    return JSON.stringify(formData);
+    _etatDict[cpt_rows] = _etat;
   }
+  console.log(_etatDict);
+  formData["etats"] = _etatDict;
+  console.log(formData);
+  console.log(JSON.stringify(formData));
+  sendData(JSON.stringify(formData));
+}
 
 function exportScript() {
   console.log("STACK - exportScript");
@@ -186,9 +190,18 @@ function exportScript() {
   link.click();
 }
 
-function importScript() {
+function importScript(files) {
   console.log("STACK - importScript");
+  var file = files[0];
+  var reader = new FileReader();
+  reader.onload = onFileReadComplete;
+  reader.readAsText(file);
+}
 
+
+/*Fonction appellée à la fin de la lecture du fichier de script*/
+function onFileReadComplete(event) {
+  console.log(event.target.result);
 }
 
 function slugify(text)
@@ -207,6 +220,33 @@ function slugify(text)
   .replace(/[éêèë]/g,"e")
   .replace(/[ÏÎ]/g,"I")
   .replace(/[îï]/g,"i");
+}
+
+
+function sendData(request) {
+  var xhr = getXMLHttpRequest();
+  xhr.open('POST', encodeURI('setdata'));
+  xhr.setRequestHeader('contentType', 'application/json');
+  xhr.send(request);
+}
+
+function getData(request){
+  var xhr = getXMLHttpRequest();
+  xhr.open('POST', encodeURI('getdata'));
+  xhr.setRequestHeader('contentType', 'application/json');
+  xhr.onload = function(){
+    try {
+      if(xhr.status == 200) {
+        var data = JSON.parse(xhr.responseText);
+        console.log(data);
+        // if(request.search("script") >= 0) {handle_formulaire(data['formulaire']);}
+      }
+    }
+    catch(error) {
+      console.log("Erreur de réception des données de l'ESP : " + error);
+    }
+  };
+  xhr.send(request);
 }
 
 /*Fonction d'instanciation de l'objet XMLHttpRequest*/
