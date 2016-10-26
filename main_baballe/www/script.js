@@ -150,8 +150,8 @@ function formEnregistrerScript() {
   formData["date"] = date.toDateString();
   formData["bsn"] = parseInt(document.querySelector("#baballe_state_number").value);
   var _etatDict = {};
-  var _etat = new Array(3);
   for(var cpt = 0; cpt < formData["bsn"]; cpt++) {
+    var _etat = new Array(3);
     var _id = "_" + (cpt + 1).toString();
     _etat[0] = parseInt(document.querySelector("#bsd" + _id).value);
     _etat[1] = parseInt(document.querySelector("#bst" + _id).value);
