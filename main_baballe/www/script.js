@@ -89,7 +89,7 @@ function setFormDisplay(debut, nombreEtat) {
     /*Numéro de l'état*/
     var _html = "<label for=\"baballe_state_id\">Numéro de l'état</label>";
     /*On ajoute 1 pour l'affichage*/
-    _html += "<input type=\"text\" class=\"u-full-width\" value=\"" + (parseInt(cpt) + 1).toString() + "\" readonly id=\"baballe_state_id\">";
+    _html += "<input type=\"text\" class=\"u-full-width\" value=\"" + (parseInt(cpt) + 1).toString() + "\" readonly id=\"bsi_" + (parseInt(cpt) + 1).toString() + "\">";
     _divId.innerHTML = _html;
     _divRowForm.appendChild(_divId);
     _form.appendChild(_divRowForm);
@@ -100,7 +100,7 @@ function setFormDisplay(debut, nombreEtat) {
     _divDelay_class.value = "three columns";
     _divDelay.setAttributeNode(_divDelay_class);
     _html = "<label for=\"baballe_state_delay\">Délai (en ms)</label>";
-    _html += "<input type=\"text\" class=\"u-full-width\" id=\"baballe_state_delay\" value = 0>";
+    _html += "<input type=\"text\" class=\"u-full-width\" id=\"bsd_" + (parseInt(cpt) + 1).toString() + "\" value = \"0\">";
     _divDelay.innerHTML = _html;
     _divRowForm.appendChild(_divDelay);
     _form.appendChild(_divRowForm);
@@ -111,7 +111,7 @@ function setFormDisplay(debut, nombreEtat) {
     _divTime_class.value = "three columns";
     _divTime.setAttributeNode(_divTime_class);
     _html = "<label for=\"baballe_state_time\">Fondu (en ms)</label>";
-    _html += "<input type=\"text\" class=\"u-full-width\" id=\"baballe_state_time\" value = 0>";
+    _html += "<input type=\"text\" class=\"u-full-width\" id=\"bst_" + (parseInt(cpt) + 1).toString() + "\" value = \"0\">";
     _divTime.innerHTML = _html;
     _divRowForm.appendChild(_divTime);
     _form.appendChild(_divRowForm);
@@ -122,7 +122,7 @@ function setFormDisplay(debut, nombreEtat) {
     _divColor_class.value = "three columns";
     _divColor.setAttributeNode(_divColor_class);
     _html = "<label for=\"baballe_state_color\">Etat</label>";
-    _html += "<select class=\"u-full-width\" id=\"baballe_state_color\">";
+    _html += "<select class=\"u-full-width\" id=\"bsc_" + (parseInt(cpt) + 1).toString() + "\">";
     _html += "<option value=\"OFF\">OFF</option>";
     _html += "<option value=\"RED\">RED</option>";
     _html += "<option value=\"GREEN\">GREEN</option>";
@@ -147,35 +147,24 @@ function formEnregistrerScript() {
   var formData = {};
   var date = new Date();
 
-  formData["date_fichier_config"] = date.toDateString();
-  formData["baballe_state_number"] = document.querySelector("#baballe_state_number").value;
+  formData["date"] = date.toDateString();
+  formData["bsn"] = parseInt(document.querySelector("#baballe_state_number").value);
   var _etatDict = {};
-  var _etat = {};
-
-  /*On parcourt toutes les lignes */
-  for (cpt_rows = 0; cpt_rows < _form.querySelectorAll("div.row").length; cpt_rows++){
-    var _row = _form.querySelectorAll("div.row")[cpt_rows];
-    _etat = {};
-    /*On parcourt tout les divs de la ligne*/
-    for(cpt_divs = 0; cpt_divs < _row.querySelectorAll("div").length; cpt_divs++){
-      var _div = _row.querySelectorAll("div")[cpt_divs];
-      /*On parcourt tout les éléments*/
-      for(cpt_element = 0; cpt_element < _div.childNodes.length; cpt_element++){
-        if(_div.childNodes[cpt_element].type == "select-one") {
-          _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].selectedIndex;
-        }
-        if(_div.childNodes[cpt_element].type == "text") {
-          _etat[_div.childNodes[cpt_element].id.toString()] = _div.childNodes[cpt_element].value;
-        }
-      }
-    }
-    _etatDict[cpt_rows] = _etat;
+  var _etat = new Array(3);
+  for(var cpt = 0; cpt < formData["bsn"]; cpt++) {
+    var _id = "_" + (cpt + 1).toString();
+    _etat[0] = parseInt(document.querySelector("#bsd" + _id).value);
+    _etat[1] = parseInt(document.querySelector("#bst" + _id).value);
+    _etat[2] = document.querySelector("#bsc" + _id).selectedIndex;
+    _etatDict[cpt] = _etat;
   }
-  console.log(_etatDict);
   formData["etats"] = _etatDict;
   console.log(formData);
   console.log(JSON.stringify(formData));
   sendData(JSON.stringify(formData));
+
+  /*Le return sert uniquement dans le cas de l'export du script pour l'enregistrement*/
+  return JSON.stringify(formData);
 }
 
 function exportScript() {
