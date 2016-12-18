@@ -201,17 +201,17 @@ function initForm(jsonScript) {
   document.querySelector("#baballe_state_number").value = nouveauNombreEtat;
   supprimerEtat();
   /*Génération du nombre d'états correspondants au script*/
-  document.querySelector("#baballe_state_number").value = _jsonScript["script"]["bsn"];
+  document.querySelector("#baballe_state_number").value = _jsonScript["bsn"];
   ajouterEtat(ancienNombreEtat, nouveauNombreEtat);
   /*Remplissage des champs avec les données du script*/
   for(var cpt = 0; cpt < nouveauNombreEtat; cpt++) {
     var _id = (cpt +1).toString();
     /*Remplissage du délai*/
-    document.querySelector("#bsd_" + _id).value = _jsonScript["script"]["etats"][cpt][0];
+    document.querySelector("#bsd_" + _id).value = _jsonScript["etats"][cpt][0];
     /*Remplissage du fondu*/
-    document.querySelector("#bst_" + _id).value = _jsonScript["script"]["etats"][cpt][1];
+    document.querySelector("#bst_" + _id).value = _jsonScript["etats"][cpt][1];
     /*Remplissage de la couleur*/
-    document.querySelector("#bsc_" + _id).selectedIndex = _jsonScript["script"]["etats"][cpt][2];
+    document.querySelector("#bsc_" + _id).selectedIndex = _jsonScript["etats"][cpt][2];
   }
 }
 
