@@ -9,9 +9,13 @@ var nouveauNombreEtat = 1;
 
 function launchJsonRequest() {
   console.log("STACK - launchJsonRequest");
+  setFormDisplay(0, 1);
+  addEventListener();
   /*Récupération du script*/
   getData("script");
-  setFormDisplay(0, 1);
+}
+
+function addEventListener() {
   /*Ajout d'un listener sur la modification du nombre d'état*/
   var _textBoxNumberState = document.querySelector("#baballe_state_number_button");
   _textBoxNumberState.addEventListener("click", function(event){
@@ -22,7 +26,6 @@ function launchJsonRequest() {
     else if ((ancienNombreEtat - nouveauNombreEtat) < 0) {
       ajouterEtat();
     }
-    ancienNombreEtat = nouveauNombreEtat;
   });
   /*Ajout d'un listener pour gérer la soumission du formulaire*/
   var _form = document.querySelector("#modifier_script");
@@ -45,22 +48,25 @@ function launchJsonRequest() {
   });
 }
 
-
 function ajouterEtat() {
   console.log("STACK - ajouterEtat");
+  nouveauNombreEtat = document.querySelector("#baballe_state_number").value;
   setFormDisplay(ancienNombreEtat, nouveauNombreEtat);
+  ancienNombreEtat = nouveauNombreEtat;
 }
 
 function supprimerEtat() {
   console.log("STACK - supprimerEtat");
+  nouveauNombreEtat = document.querySelector("#baballe_state_number").value;
   var _parent = document.querySelector("#modifier_script");
   for(cpt_suppression = ancienNombreEtat; (cpt_suppression - nouveauNombreEtat) > 0; cpt_suppression--){
     var _child = document.getElementById(cpt_suppression);
     _parent.removeChild(_child);
   }
+  ancienNombreEtat = nouveauNombreEtat;
 }
 
-/*Affichage dynamique des champs du formulaire*/
+/*Génération dynamique des champs du formulaire*/
 function setFormDisplay(debut, nombreEtat) {
   console.log("STACK - setFormDisplay");
   var _form = document.querySelector("#modifier_script");
@@ -175,22 +181,44 @@ function exportScript() {
   link.setAttribute("href", url);
   link.setAttribute("download", slugify("Baballe_script_" + new Date().toDateString()));
   document.body.appendChild(link); // Required for FF
-
   link.click();
 }
 
 function importScript(files) {
   console.log("STACK - importScript");
-  var file = files[0];
   var reader = new FileReader();
   reader.onload = onFileReadComplete;
-  reader.readAsText(file);
+  reader.readAsText(files[0]);
 }
 
+/*Initialisation du formulaire avec les données issues d'un import de script*/
+function initForm(jsonScript) {
+  console.log("STACK - initForm");
+  console.log(jsonScript);
+  var _jsonScript = JSON.parse(jsonScript);
+  console.log(_jsonScript);
+  /*Remise à zéro du formulaire*/
+  document.querySelector("#baballe_state_number").value = nouveauNombreEtat;
+  supprimerEtat();
+  /*Génération du nombre d'états correspondants au script*/
+  document.querySelector("#baballe_state_number").value = _jsonScript["script"]["bsn"];
+  ajouterEtat(ancienNombreEtat, nouveauNombreEtat);
+  /*Remplissage des champs avec les données du script*/
+  for(var cpt = 0; cpt < nouveauNombreEtat; cpt++) {
+    var _id = (cpt +1).toString();
+    /*Remplissage du délai*/
+    document.querySelector("#bsd_" + _id).value = _jsonScript["script"]["etats"][cpt][0];
+    /*Remplissage du fondu*/
+    document.querySelector("#bst_" + _id).value = _jsonScript["script"]["etats"][cpt][1];
+    /*Remplissage de la couleur*/
+    document.querySelector("#bsc_" + _id).selectedIndex = _jsonScript["script"]["etats"][cpt][2];
+  }
+}
 
 /*Fonction appellée à la fin de la lecture du fichier de script*/
 function onFileReadComplete(event) {
   console.log(event.target.result);
+  initForm(event.target.result);
 }
 
 function slugify(text)
@@ -226,9 +254,7 @@ function getData(request){
   xhr.onload = function(){
     try {
       if(xhr.status == 200) {
-        var data = JSON.parse(xhr.responseText);
-        console.log(data);
-        // if(request.search("script") >= 0) {handle_formulaire(data['formulaire']);}
+        initForm(xhr.responseText);
       }
     }
     catch(error) {
