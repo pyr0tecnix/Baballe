@@ -59,6 +59,8 @@ function supprimerEtat() {
   console.log("STACK - supprimerEtat");
   nouveauNombreEtat = document.querySelector("#baballe_state_number").value;
   var _parent = document.querySelector("#modifier_script");
+  console.log('Ancien nombre : ', ancienNombreEtat);
+  console.log('Nouveau nombre : ', nouveauNombreEtat);
   for(cpt_suppression = ancienNombreEtat; (cpt_suppression - nouveauNombreEtat) > 0; cpt_suppression--){
     var _child = document.getElementById(cpt_suppression);
     _parent.removeChild(_child);
@@ -202,7 +204,7 @@ function initForm(jsonScript) {
   supprimerEtat();
   /*Génération du nombre d'états correspondants au script*/
   document.querySelector("#baballe_state_number").value = _jsonScript["bsn"];
-  ajouterEtat(ancienNombreEtat, nouveauNombreEtat);
+  ajouterEtat();
   /*Remplissage des champs avec les données du script*/
   for(var cpt = 0; cpt < nouveauNombreEtat; cpt++) {
     var _id = (cpt +1).toString();
@@ -217,6 +219,7 @@ function initForm(jsonScript) {
 
 /*Fonction appellée à la fin de la lecture du fichier de script*/
 function onFileReadComplete(event) {
+  console.log("STACK - importScript fin");
   console.log(event.target.result);
   initForm(event.target.result);
 }
@@ -258,7 +261,7 @@ function getData(request){
       }
     }
     catch(error) {
-      console.log("Erreur de réception des données de l'ESP : " + error);
+      console.log("Erreur de réception des données : " + error);
     }
   };
   xhr.send(request);
