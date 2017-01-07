@@ -3,10 +3,10 @@
 #include <OSCBundle.h>
 #include <WiFiUDP.h>
 
-#include <baballeSerial.h>
+#include <moTSerial.h>
 #include <baballeOSC.h>
-#include <baballeCommande.h>
-#include <baballeLED.h>
+#include <motCommande.h>
+#include <moTLED.h>
 
 AtlasOSC s_OSC = AtlasOSC();
 AtlasSerial s = AtlasSerial();

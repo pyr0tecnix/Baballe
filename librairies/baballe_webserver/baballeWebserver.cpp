@@ -20,104 +20,35 @@ Méthodes
 
 #include "baballeWebserver.h"
 
-ESP8266WebServer server(80);
-File file;
-
-
 BaballeWebserver::BaballeWebserver() {}
 
 void BaballeWebserver::init(){
-  SPIFFS.begin();
-  MoTOTA::init(&server);
-
-  /*Définition des routes*/
-  server.on("/", HTTP_GET, [](){
-    if(!handleFileRead("/index.html")) server.send(404, "text/plain", "Fichier introuvable");
-  });
-  server.on("/getdata", HTTP_POST, handleSendScript);
-  server.on("/setdata", HTTP_POST, handleReadScript);
-  server.on("/upload", HTTP_POST, [](){ server.send(200, "text/plain", ""); }, handleFileUpload);
-
-  server.onNotFound([](){if(!handleFileRead(server.uri()))server.send(404, "text/plain", "Fichier introuvable");});
-  server.begin();
-}
-
-String BaballeWebserver::getContentType(String filename) {
-  if(server.hasArg("download")) return "application/octet-stream";
-  else if(filename.endsWith(".htm")) return "text/html";
-  else if(filename.endsWith(".html")) return "text/html";
-  else if(filename.endsWith(".css")) return "text/css";
-  else if(filename.endsWith(".js")) return "application/javascript";
-  else if(filename.endsWith(".png")) return "image/png";
-  else if(filename.endsWith(".gif")) return "image/gif";
-  else if(filename.endsWith(".jpg")) return "image/jpeg";
-  else if(filename.endsWith(".ico")) return "image/x-icon";
-  else if(filename.endsWith(".xml")) return "text/xml";
-  else if(filename.endsWith(".pdf")) return "application/x-pdf";
-  else if(filename.endsWith(".zip")) return "application/x-zip";
-  else if(filename.endsWith(".gz")) return "application/x-gzip";
-  return "text/plain";
-
-}
-
-bool BaballeWebserver::handleFileRead(String path){
-  String contentType = getContentType(path);
-  if(SPIFFS.exists(path)){
-    File file = SPIFFS.open(path, "r");
-    size_t sent = server.streamFile(file, contentType);
-    file.close();
-    return true;
-  }
-  return false;
-}
-
-void BaballeWebserver::handleFileUpload(){
-  if(server.uri() != "/upload") return;
-  HTTPUpload& upload = server.upload();
-  if(upload.status == UPLOAD_FILE_START){
-    String filename = upload.filename;
-    if(!filename.startsWith("/")) filename = "/"+filename;
-    BaballeSerial::print("Upload du fichier : ", INFO, false);
-    BaballeSerial::print(filename, INFO, true);
-    file = SPIFFS.open(filename, "w");
-    filename = String();
-  } else if(upload.status == UPLOAD_FILE_WRITE){
-    if(file)
-    file.write(upload.buf, upload.currentSize);
-  } else if(upload.status == UPLOAD_FILE_END){
-    if(file) {
-      file.close();
-    }
-    BaballeSerial::print("Taille de l'upload : ", INFO, false);
-    BaballeSerial::print(upload.totalSize, INFO, false);
-    BaballeSerial::print(" octets", INFO, true);
-    // BaballeLED::setCouleur(YELLOW);
-    // delay(100);
-    // BaballeLED::setCouleur(OFF);
-  }
+  MoTWebserver::initBegin();
+  _server.on("/getdata", HTTP_POST, handleSendScript);
+  _server.on("/setdata", HTTP_POST, handleReadScript);
+  MoTWebserver::initEnd();
 }
 
 void BaballeWebserver::handleReadScript(){
-  BaballeSerial::print("Réception du script..", INFO, true);
-  BaballeSerial::print(server.arg(0), DEBUG, true);
-  BaballeSerial::print("Ok", INFO, true);
+  MoTSerial::print("Réception du script..", INFO, true);
+  MoTSerial::print(_server.arg(0), DEBUG, true);
+  MoTSerial::print("Ok", INFO, true);
 
-  BaballeSerial::print("Enregistrement du script", INFO, true);
+  MoTSerial::print("Enregistrement du script", INFO, true);
   File scriptFile = SPIFFS.open("/script.json", "w");
   if (!scriptFile) {
     return;
   }
-  scriptFile.print(server.arg(0));
+  scriptFile.print(_server.arg(0));
   scriptFile.close();
-  BaballeSerial::print("Ok", INFO, true);
-  server.send(200, "text/plain");
+  MoTSerial::print("Ok", INFO, true);
+  _server.send(200, "text/plain");
 }
 
 
 void BaballeWebserver::handleSendScript(){
-  // String data = "{\"script\" :";
   String data;
-  BaballeSerial::print("Récupération du script..", INFO, false);
+  MoTSerial::print("Récupération du script..", INFO, false);
   File scriptFile = SPIFFS.open("/script.json", "r");
   if (!scriptFile) {
     return;
@@ -126,16 +57,29 @@ void BaballeWebserver::handleSendScript(){
     data += (char)scriptFile.read();
   }
   scriptFile.close();
-  BaballeSerial::print("Ok", INFO, true);
-  BaballeSerial::print("Envoie du script..", INFO, true);
-  // data += "}";
-  BaballeSerial::print(data, INFO, true);
+  MoTSerial::print("Ok", INFO, true);
+  MoTSerial::print("Envoie du script..", INFO, true);
+  MoTSerial::print(data, INFO, true);
 
-  server.send(200, "application/json", data);
-  BaballeSerial::print("Ok", INFO, true);
+  _server.send(200, "application/json", data);
+  MoTSerial::print("Ok", INFO, true);
 }
 
 
-void BaballeWebserver::run(){
-  server.handleClient();
+void BaballeWebserver::run() {
+  MoTWebserver::run();
+}
+
+String BaballeWebserver::getContentType(String filename){
+  MoTSerial::print(filename, INFO, true);
+  return MoTWebserver::getContentType(filename);
+}
+
+bool BaballeWebserver::handleFileRead(String path){
+  MoTSerial::print(path, INFO, true);
+  return MoTWebserver::handleFileRead(path);
+}
+
+void BaballeWebserver::handleFileUpload(){
+  return MoTWebserver::handleFileUpload();
 }

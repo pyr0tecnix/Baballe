@@ -4,11 +4,11 @@ Dernière modification : 15/10/16
 
 Librairie contenant l'application Baballe
 
-- Version de l'application : 1.0
+- Version de l'application : 1.1
 
 Define
 
-- Version de l'application : 1.0
+- Version de l'application : 1.1
 
 Méthodes
 Publiques
@@ -22,18 +22,22 @@ Publiques
 #ifndef baballe
 #define baballe
 
-#define VERSION ((const char*)"1.0")
+#define VERSION ((const char*)"1.1")
 // #define SSID ((const char*)"Baballe_001")
 // #define PASSWORD ((const char*)"")
+#define PIN_R 12
+#define PIN_G 13
+#define PIN_B 14
+
 
 /*Gestion des commandes générales*/
-#include <baballeCommande.h>
+#include <moTCommande.h>
 
 /*Gestion des messages série*/
-#include <baballeSerial.h>
+#include <moTSerial.h>
 
 /*Gestion de la LED de notification*/
-#include <baballeLED.h>
+#include <moTLED.h>
 
 /*Gestion du bouton*/
 #include <baballeButton.h>
@@ -42,10 +46,10 @@ Publiques
 #include <baballeScript.h>
 
 /*Gestion de Bonjour/Zeroconf*/
-#include <baballeBonjour.h>
+#include <moTBonjour.h>
 
 /*Gestion du WIFI*/
-#include <baballeWIFI.h>
+#include <moTWIFI.h>
 
 /*Gestion du webserver*/
 #include <baballeWebserver.h>

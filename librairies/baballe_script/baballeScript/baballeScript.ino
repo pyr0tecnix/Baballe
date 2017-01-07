@@ -1,15 +1,15 @@
 #include <SPI.h>
 #include <Ethernet.h>
 
-#include <baballeSerial.h>
+#include <moTSerial.h>
 #include <baballeScript.h>
-#include <baballeCommande.h>
-#include <baballeLED.h>
+#include <motCommande.h>
+#include <moTLED.h>
 #include <baballeButton.h>
-#include <baballeWIFI.h>
+#include <moTWIFI.h>
 
-BaballeSerial s = BaballeSerial();
-BaballeLED s_LED = BaballeLED();
+MoTSerial s = MoTSerial();
+MoTLEDRGB s_LED = MoTLEDRGB();
 BaballeScript s_Script = BaballeScript();
 BaballeButton bouton = BaballeButton();
 

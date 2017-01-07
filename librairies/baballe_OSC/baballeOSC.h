@@ -54,11 +54,11 @@ Méthodes
 #include <OSCBundle.h>
 
 /*Librairie gérant l'affichage sur la liaison série*/
-#include <baballeSerial.h>
+#include <moTSerial.h>
 /*Librairie gérant les fonctions propres à l'ESP*/
-#include <baballeCommande.h>
+#include <motCommande.h>
 /*Librairie gérant les LEDs*/
-#include <baballeLED.h>
+#include <moTLED.h>
 
 class BaballeOSC
 {

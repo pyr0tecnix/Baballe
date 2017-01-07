@@ -9,14 +9,15 @@
 #include <ESP8266HTTPUpdateServer.h>
 
 #include <baballe.h>
-#include <baballeCommande.h>
-#include <baballeSerial.h>
-#include <baballeLED.h>
+#include <motCommande.h>
+#include <moTSerial.h>
+#include <moTLED.h>
 #include <baballeScript.h>
-#include <baballeWIFI.h>
-#include <baballeBonjour.h>
+#include <moTWIFI.h>
+#include <moTBonjour.h>
 #include <baballeButton.h>
 #include <moTOTA.h>
+#include <baballeWebserver.h>
 
 Baballe _baballe = Baballe();
 void setup() {

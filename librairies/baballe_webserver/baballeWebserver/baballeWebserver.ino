@@ -4,14 +4,14 @@
 #include <FS.h>
 #include <ESP8266HTTPUpdateServer.h>
 
-#include <baballeSerial.h>
-#include <baballeWIFI.h>
+#include <moTSerial.h>
+#include <moTWIFI.h>
 #include <baballeWebserver.h>
 #include <moTOTA.h>
 
-BaballeSerial s = BaballeSerial();
+MoTSerial s = MoTSerial();
 BaballeWebserver s_Web = BaballeWebserver();
-BaballeWIFI s_WIFI = BaballeWIFI();
+MoTWIFI s_WIFI = MoTWIFI();
 
 MoTOTA s_OTA = MoTOTA();
 
@@ -19,7 +19,7 @@ void setup() {
 
   s.begin(115200);
   s.setVerboseLevel(DEBUG);
-  s_WIFI.init("baballe-001", "");
+  s_WIFI.init("baballe-001", "", AP);
   s_Web.init();
 }
 

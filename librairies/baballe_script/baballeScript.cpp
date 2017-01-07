@@ -24,37 +24,37 @@ unsigned int BaballeScript::_script[NB_ETAT][3];
 
 boolean BaballeScript::init() {
   if (!SPIFFS.begin()) {
-    BaballeSerial::print("Echec du montage du système de fichier.", ERROR, true);
+    MoTSerial::print("Echec du montage du système de fichier.", ERROR, true);
     return false;
   }
-  BaballeSerial::print("Ok", INFO, true);
+  MoTSerial::print("Ok", INFO, true);
   return true;
 }
 
 void BaballeScript::store(char* jsonScript){
   StaticJsonBuffer<2000> jsonBuffer;
 
-  BaballeSerial::print("Enregistrement du script..", INFO, false);
+  MoTSerial::print("Enregistrement du script..", INFO, false);
   JsonObject& _json = jsonBuffer.parseObject(jsonScript);
   if (!_json.success()) {
-    BaballeSerial::print("Erreur lors du parse du script.", ERROR, true);
+    MoTSerial::print("Erreur lors du parse du script.", ERROR, true);
   }
   File scriptFile = SPIFFS.open("/script.json", "w");
   if (!scriptFile) {
-    BaballeSerial::print("Echec d'ouverture pour écriture du fichier du script.", ERROR, true);
+    MoTSerial::print("Echec d'ouverture pour écriture du fichier du script.", ERROR, true);
   }
   _json.printTo(scriptFile);
   scriptFile.close();
-  BaballeSerial::print("Ok", INFO, true);
+  MoTSerial::print("Ok", INFO, true);
 }
 
 unsigned int BaballeScript::load(){
   StaticJsonBuffer<2000> jsonBuffer;
-  BaballeSerial::print("Récupération du script..", INFO, true);
+  MoTSerial::print("Récupération du script..", INFO, true);
 
   File scriptFile = SPIFFS.open("/script.json", "r");
   if (!scriptFile) {
-    BaballeSerial::print("Echec d'ouverture pour lecture du fichier script.", ERROR, true);
+    MoTSerial::print("Echec d'ouverture pour lecture du fichier script.", ERROR, true);
   }
 
   size_t size = scriptFile.size();
@@ -66,9 +66,9 @@ unsigned int BaballeScript::load(){
   JsonObject& _json = jsonBuffer.parseObject(buf.get());
   _json.printTo(Serial);
   if (!_json.success()) {
-    BaballeSerial::print("Erreur lors du parse du fichier de script.", ERROR, true);
+    MoTSerial::print("Erreur lors du parse du fichier de script.", ERROR, true);
   }
-  BaballeSerial::print("Ok", INFO, true);
+  MoTSerial::print("Ok", INFO, true);
 
   /*Remplissage du script*/
   unsigned int nbEtats = (unsigned int)_json["bsn"];
@@ -84,8 +84,8 @@ unsigned int BaballeScript::load(){
 
 
 void BaballeScript::run(){
-  BaballeSerial::print("", INFO, true);
-  BaballeSerial::print("Lancement de la machine à état", INFO, true);
+  MoTSerial::print("", INFO, true);
+  MoTSerial::print("Lancement de la machine à état", INFO, true);
   /*Chargement du script*/
   unsigned int nombre_etat = load();
   bool exit = false;
@@ -105,14 +105,14 @@ void BaballeScript::run(){
       case BEGIN :
       cpt_etat = 0;
       id = "";
-      BaballeSerial::print("", INFO, true);
-      BaballeSerial::print("Lancement du script : ", INFO, false);
-      BaballeSerial::print(nombre_etat, INFO, false);
-      BaballeSerial::print(" états.", INFO, true);
-      BaballeLED::setCouleur(OFF);
+      MoTSerial::print("", INFO, true);
+      MoTSerial::print("Lancement du script : ", INFO, false);
+      MoTSerial::print(nombre_etat, INFO, false);
+      MoTSerial::print(" états.", INFO, true);
+      MoTLEDRGB::setCouleur(OFF);
 
       /*On désactive le Wifi pour économiser la batterie*/
-      BaballeWIFI::off();
+      MoTWIFI::off();
 
       /*On active les interruptions*/
       BaballeButton::initInterrupt();
@@ -128,11 +128,11 @@ void BaballeScript::run(){
       case EXEC :
       for(cpt_etat = 0; cpt_etat < nombre_etat; cpt_etat++) {
         id = String(cpt_etat);
-        BaballeSerial::print("Etat : ", DEBUG, false);
-        BaballeSerial::print(cpt_etat, DEBUG, true);
+        MoTSerial::print("Etat : ", DEBUG, false);
+        MoTSerial::print(cpt_etat, DEBUG, true);
         /*Application du délai*/
         delay(_script[cpt_etat][0]);
-        BaballeLED::fade(_script[cpt_etat][2], _script[cpt_etat][1]);
+        MoTLEDRGB::fade(_script[cpt_etat][2], _script[cpt_etat][1]);
         /*On remet le flag à zéro pour inhiber les appuis sur le bouton pendant l'état précédent*/
         BaballeButton::setState(false);
         /*Attente de l'autorisation de passer à l'état suivant*/
@@ -144,8 +144,8 @@ void BaballeScript::run(){
       (!exit) ? BaballeScript::_etat = END : BaballeScript::_etat = BEGIN;
       break;
       case END :
-      BaballeSerial::print("Fin du script", DEBUG, true);
-      BaballeLED::setCouleur(OFF);
+      MoTSerial::print("Fin du script", DEBUG, true);
+      MoTLEDRGB::setCouleur(OFF);
       exit = true;
       break;
     }

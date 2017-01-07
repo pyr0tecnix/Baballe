@@ -21,22 +21,12 @@ Méthodes
 #ifndef baballeWebserver
 #define baballeWebserver
 
-#include <SPI.h>
-#include <ESP8266WiFi.h>
-#include <ESP8266WebServer.h>
-#include <FS.h>
-#include <ArduinoJson.h>
 
-#include <baballeSerial.h>
-#include <baballeWIFI.h>
-#include <baballeCommande.h>
-#include <baballeLED.h>
-#include <moTOTA.h>
+#include <moTWebserver.h>
 
-class BaballeWebserver {
+class BaballeWebserver : protected MoTWebserver {
 
   public:
-
     /*Constructeur*/
     BaballeWebserver();
     static void init();
@@ -46,8 +36,10 @@ class BaballeWebserver {
     static String getContentType(String filename);
     static bool handleFileRead(String path);
     static void handleFileUpload();
+    
     static void handleReadScript();
     static void handleSendScript();
-
 };
+
+
 #endif

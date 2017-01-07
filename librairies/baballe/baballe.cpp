@@ -5,7 +5,7 @@ Dernière modification : 15/10/16
 
 Librairie contenant l'application Baballe
 
-- Version de l'application : 1.0
+- Version de l'application : 1.1
 
 Méthodes
 Publiques
@@ -28,45 +28,43 @@ Baballe::Baballe() {}
 void Baballe::init() {
 
 	/*Initialisation de la liaison série*/
-	BaballeSerial::begin(115200);
-	BaballeSerial::setVerboseLevel(DEBUG);
+	MoTSerial::begin(115200);
+	MoTSerial::setVerboseLevel(DEBUG);
 
-	BaballeSerial::print("Baballe MoT - version ", INFO, false);
-	BaballeSerial::print(VERSION, INFO, true);
-	BaballeSerial::print("Initialisation de la Baballe..", INFO, true);
+	MoTSerial::print("Baballe MoT - version ", INFO, false);
+	MoTSerial::print(VERSION, INFO, true);
+	MoTSerial::print("Initialisation de la Baballe..", INFO, true);
 
 	/*Initialisation du bouton*/
 	BaballeButton::init();
 
 	/*Initialisation des LEDs*/
-	BaballeLED::init();
+	MoTLEDRGB::init(PIN_R, PIN_G, PIN_B);
 
 	/*Initialisation du Wifi*/
-	BaballeWIFI::init("Baballe_001", "");
-	BaballeSerial::print("Wifi Ok", DEBUG, true);
+	MoTWIFI::init("Baballe_002", "", AP);
 
 	/*Initialisation du webserver*/
 	BaballeWebserver::init();
-	BaballeSerial::print("Webserver Ok", DEBUG, true);
+	MoTSerial::print("Webserver Ok", DEBUG, true);
 
 	/*Initialisation du protocole Bonjour/Zeroconf*/
-	BaballeBonjour::init("Baballe_001");
-	BaballeSerial::print("Bonjour Ok", DEBUG, true);
+	MoTBonjour::init("Baballe_001");
 
 	/*Ajout du service HTTP*/
-	BaballeBonjour::addService("http", 80, false);
+	MoTBonjour::addService("http", 80, false);
 
 	/*Initialisation du script*/
 	BaballeScript::init();
-	BaballeSerial::print("Script Ok", DEBUG, true);
+	MoTSerial::print("Script Ok", DEBUG, true);
 
-	BaballeSerial::print("Ok", INFO, true);
+	MoTSerial::print("Ok", INFO, true);
 	/*Affichage de la configuration*/
 
 	/*On fait clignoter la LED une fois pour indiquer la fin de l'initialisation*/
-	BaballeLED::setCouleur(BLUE);
+	MoTLEDRGB::setCouleur(BLUE);
 	delay(1000);
-	BaballeLED::setCouleur(OFF);
+	MoTLEDRGB::setCouleur(OFF);
 }
 
 
@@ -80,12 +78,13 @@ Paramètes : aucun
 Retour : aucun
 */
 void Baballe::run() {
-	BaballeButton::run();
-	yield();
-	if(BaballeButton::getState()){
-		BaballeButton::setState(false);
-		BaballeScript::run();
-		yield();
-	}
+	// TODO : Bouton fonctionnel
+	// BaballeButton::run();
+	// yield();
+	// if(BaballeButton::getState()){
+	// 	BaballeButton::setState(false);
+	// 	BaballeScript::run();
+	// 	yield();
+	// }
 	BaballeWebserver::run();
 }
