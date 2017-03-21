@@ -21,12 +21,19 @@ BaballeScript::BaballeScript() {}
 Etat BaballeScript::_etat = BEGIN;
 
 unsigned int BaballeScript::_script[NB_ETAT][3];
+MoTButton BaballeScript::_bouton = MoTButton();
 
-boolean BaballeScript::init() {
+
+void shortPressScript(void *data) {
+  yield();
+}
+
+boolean BaballeScript::init(MoTButton btn) {
   if (!SPIFFS.begin()) {
     MoTSerial::print("Echec du montage du système de fichier.", ERROR, true);
     return false;
   }
+  _bouton = btn;
   MoTSerial::print("Ok", INFO, true);
   return true;
 }
@@ -81,24 +88,25 @@ unsigned int BaballeScript::load(){
   return nbEtats;
 }
 
-
-
 void BaballeScript::run(){
   MoTSerial::print("", INFO, true);
   MoTSerial::print("Lancement de la machine à état", INFO, true);
   /*Chargement du script*/
   unsigned int nombre_etat = load();
   bool exit = false;
-
+  bool _firstPush = true;
   /*Permet de détecter le premier appui sur le bouton, dans ce cas on lance
   le premier état directement car le premier appui a été détecté dans la boucle
   principale.
   Sinon on attends le premier appui dans le script.
   */
-  bool _firstPush = true;
   unsigned int cpt_etat = 0;
   String id = "";
   BaballeScript::_etat = BEGIN;
+  /*On désactive le Wifi pour économiser la batterie*/
+  MoTWIFI::off();
+  /*Redéfinition de la callback*/
+  _bouton.attachShortPress(shortPressScript);
 
   while(!exit) {
     switch(BaballeScript::_etat) {
@@ -110,19 +118,12 @@ void BaballeScript::run(){
       MoTSerial::print(nombre_etat, INFO, false);
       MoTSerial::print(" états.", INFO, true);
       MoTLEDRGB::setCouleur(OFF);
-
-      /*On désactive le Wifi pour économiser la batterie*/
-      MoTWIFI::off();
-
-      /*On active les interruptions*/
-      BaballeButton::initInterrupt();
       if(!_firstPush) {
-        while(!BaballeButton::getState()){
-          yield();
-        }
-        _firstPush = true;
+        _bouton.waitForPress();
       }
-      BaballeButton::setState(false);
+      else {
+        _firstPush = false;
+      }
       BaballeScript::_etat = EXEC;
       break;
       case EXEC :
@@ -133,15 +134,10 @@ void BaballeScript::run(){
         /*Application du délai*/
         delay(_script[cpt_etat][0]);
         MoTLEDRGB::fade(_script[cpt_etat][2], _script[cpt_etat][1]);
-        /*On remet le flag à zéro pour inhiber les appuis sur le bouton pendant l'état précédent*/
-        BaballeButton::setState(false);
         /*Attente de l'autorisation de passer à l'état suivant*/
-        while(!BaballeButton::getState()){
-          yield();
-        }
-        BaballeButton::setState(false);
+        _bouton.waitForPress();
       }
-      (!exit) ? BaballeScript::_etat = END : BaballeScript::_etat = BEGIN;
+      (exit) ? BaballeScript::_etat = END : BaballeScript::_etat = BEGIN;
       break;
       case END :
       MoTSerial::print("Fin du script", DEBUG, true);

@@ -27,7 +27,7 @@ Attributs
 #include <motCommande.h>
 #include <moTLED.h>
 #include <ArduinoJson.h>
-#include <baballeButton.h>
+#include <moTButton.h>
 #include <moTWIFI.h>
 
 #include "FS.h"
@@ -46,7 +46,7 @@ class BaballeScript {
   public:
     BaballeScript();
 
-    static boolean init();
+    static boolean init(MoTButton btn);
     static void store(char* jsonScript);
     static unsigned int load();
     static void run();
@@ -54,5 +54,7 @@ class BaballeScript {
   private:
     static Etat _etat;
     static unsigned int _script[NB_ETAT][3];
+    static void shortPress(void* data);
+    static MoTButton _bouton;
 };
 #endif

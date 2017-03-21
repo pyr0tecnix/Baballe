@@ -23,7 +23,17 @@ Publiques
 
 Baballe::Baballe() {}
 
+/*Déclaration des variables globales*/
+MoTButton bouton = MoTButton();
+bool start = false;
 
+void shortPress(void *data) {
+	start = true;
+}
+
+void longPress(void *data) {
+	MoTSerial::print("Appui long", INFO, true);
+}
 
 void Baballe::init() {
 
@@ -36,13 +46,15 @@ void Baballe::init() {
 	MoTSerial::print("Initialisation de la Baballe..", INFO, true);
 
 	/*Initialisation du bouton*/
-	BaballeButton::init();
+	bouton.init(PIN_BUTTON);
+	bouton.attachShortPress(shortPress);
+	bouton.attachLongPress(longPress);
 
 	/*Initialisation des LEDs*/
 	MoTLEDRGB::init(PIN_R, PIN_G, PIN_B);
 
 	/*Initialisation du Wifi*/
-	MoTWIFI::init("Baballe_002", "", AP);
+	MoTWIFI::init("Baballe_001", "", AP);
 
 	/*Initialisation du webserver*/
 	BaballeWebserver::init();
@@ -55,18 +67,16 @@ void Baballe::init() {
 	MoTBonjour::addService("http", 80, false);
 
 	/*Initialisation du script*/
-	BaballeScript::init();
+	BaballeScript::init(bouton);
 	MoTSerial::print("Script Ok", DEBUG, true);
 
 	MoTSerial::print("Ok", INFO, true);
-	/*Affichage de la configuration*/
 
 	/*On fait clignoter la LED une fois pour indiquer la fin de l'initialisation*/
 	MoTLEDRGB::setCouleur(BLUE);
 	delay(1000);
 	MoTLEDRGB::setCouleur(OFF);
 }
-
 
 /*Lancement de l'application
 Liste des modules ayant besoin d'un appel en boucle
@@ -78,13 +88,11 @@ Paramètes : aucun
 Retour : aucun
 */
 void Baballe::run() {
-	// TODO : Bouton fonctionnel
-	// BaballeButton::run();
-	// yield();
-	// if(BaballeButton::getState()){
-	// 	BaballeButton::setState(false);
-	// 	BaballeScript::run();
-	// 	yield();
-	// }
+	bouton.run();
 	BaballeWebserver::run();
+	if(start) {
+		BaballeScript::run();
+		start = false;
+		bouton.attachShortPress(shortPress);
+	}
 }

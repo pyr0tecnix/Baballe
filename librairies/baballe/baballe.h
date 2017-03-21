@@ -1,14 +1,14 @@
 /*
-Dernière modification : 15/10/16
+Dernière modification : 14/01/16
 © Patrice Vieyra - contact@magicofthings.fr
 
 Librairie contenant l'application Baballe
 
-- Version de l'application : 1.1
+- Version de l'application : 1.2
 
 Define
 
-- Version de l'application : 1.1
+- Version de l'application : 1.2
 
 Méthodes
 Publiques
@@ -22,13 +22,12 @@ Publiques
 #ifndef baballe
 #define baballe
 
-#define VERSION ((const char*)"1.1")
-// #define SSID ((const char*)"Baballe_001")
-// #define PASSWORD ((const char*)"")
+#define VERSION ((const char*)"1.2")
+
 #define PIN_R 12
 #define PIN_G 13
 #define PIN_B 14
-
+#define PIN_BUTTON 5
 
 /*Gestion des commandes générales*/
 #include <moTCommande.h>
@@ -40,7 +39,7 @@ Publiques
 #include <moTLED.h>
 
 /*Gestion du bouton*/
-#include <baballeButton.h>
+#include <moTButton.h>
 
 /*Gestion du script*/
 #include <baballeScript.h>
@@ -62,6 +61,11 @@ public:
 
   void init();
   void run();
+
+private:
+  // void shortPress(void *data);
+  // void longPress(void *data);
+
 
 };
 #endif
