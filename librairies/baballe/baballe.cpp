@@ -33,7 +33,6 @@ void shortPress(void *data) {
 
 void longPress(void *data) {
 	if(bouton._softTouch) {
-		MoTSerial::print("Appui long ", INFO, true);
 		if(MoTBatterie::getStatut() == 0) {
 			MoTLEDRGB::setCouleur(OFF);
 			MoTLEDRGB::setCouleur(GREEN);
