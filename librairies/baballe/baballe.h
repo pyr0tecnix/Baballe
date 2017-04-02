@@ -28,6 +28,7 @@ Publiques
 #define PIN_G 13
 #define PIN_B 14
 #define PIN_BUTTON 5
+#define PIN_DRIVE 4
 
 /*Gestion des commandes générales*/
 #include <moTCommande.h>
@@ -63,8 +64,7 @@ public:
   void run();
 
 private:
-  // void shortPress(void *data);
-  // void longPress(void *data);
+
 
 
 };

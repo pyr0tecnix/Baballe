@@ -53,7 +53,7 @@ class BaballeScript {
 
   private:
     static Etat _etat;
-    static unsigned int _script[NB_ETAT][3];
+    static unsigned int _script[NB_ETAT][4];
     static void shortPress(void* data);
     static MoTButton _bouton;
 };

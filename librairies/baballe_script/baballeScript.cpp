@@ -20,7 +20,7 @@ BaballeScript::BaballeScript() {}
 
 Etat BaballeScript::_etat = BEGIN;
 
-unsigned int BaballeScript::_script[NB_ETAT][3];
+unsigned int BaballeScript::_script[NB_ETAT][4];
 MoTButton BaballeScript::_bouton = MoTButton();
 
 
@@ -84,6 +84,7 @@ unsigned int BaballeScript::load(){
     _script[i][0] = (unsigned int)_json["etats"][String(i)][0];
     _script[i][1] = (unsigned int)_json["etats"][String(i)][1];
     _script[i][2] = (unsigned int)_json["etats"][String(i)][2];
+    _script[i][3] = (unsigned int)_json["etats"][String(i)][3];
   }
   return nbEtats;
 }
@@ -115,7 +116,7 @@ void BaballeScript::run(){
       id = "";
       MoTSerial::print("", INFO, true);
       MoTSerial::print("Lancement du script : ", INFO, false);
-      MoTSerial::print(nombre_etat, INFO, false);
+      MoTSerial::print((int)nombre_etat, INFO, false);
       MoTSerial::print(" états.", INFO, true);
       MoTLEDRGB::setCouleur(OFF);
       if(!_firstPush) {
@@ -130,12 +131,14 @@ void BaballeScript::run(){
       for(cpt_etat = 0; cpt_etat < nombre_etat; cpt_etat++) {
         id = String(cpt_etat);
         MoTSerial::print("Etat : ", DEBUG, false);
-        MoTSerial::print(cpt_etat, DEBUG, true);
+        MoTSerial::print((int)cpt_etat, DEBUG, true);
         /*Application du délai*/
         delay(_script[cpt_etat][0]);
         MoTLEDRGB::fade(_script[cpt_etat][2], _script[cpt_etat][1]);
         /*Attente de l'autorisation de passer à l'état suivant*/
-        _bouton.waitForPress();
+        if(!_script[cpt_etat][3]) {
+          _bouton.waitForPress();
+        }
       }
       (exit) ? BaballeScript::_etat = END : BaballeScript::_etat = BEGIN;
       break;

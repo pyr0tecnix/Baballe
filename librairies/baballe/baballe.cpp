@@ -32,7 +32,9 @@ void shortPress(void *data) {
 }
 
 void longPress(void *data) {
-	MoTSerial::print("Appui long", INFO, true);
+	if(bouton._softTouch) {
+		digitalWrite(PIN_DRIVE, LOW);
+	}
 }
 
 void Baballe::init() {
@@ -46,7 +48,7 @@ void Baballe::init() {
 	MoTSerial::print("Initialisation de la Baballe..", INFO, true);
 
 	/*Initialisation du bouton*/
-	bouton.init(PIN_BUTTON);
+	bouton.init(PIN_BUTTON, true, PIN_DRIVE);
 	bouton.attachShortPress(shortPress);
 	bouton.attachLongPress(longPress);
 
