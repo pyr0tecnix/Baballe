@@ -54,6 +54,9 @@ Publiques
 /*Gestion du webserver*/
 #include <baballeWebserver.h>
 
+/*Gestion de la batterie*/
+#include <moTBatterie.h>
+
 class Baballe {
 
 public:

@@ -16,7 +16,7 @@
 #include <moTWIFI.h>
 #include <moTBonjour.h>
 #include <moTButton.h>
-#include <moTOTA.h>
+#include <moTBatterie.h>
 #include <baballeWebserver.h>
 
 Baballe _baballe = Baballe();

@@ -33,6 +33,25 @@ void shortPress(void *data) {
 
 void longPress(void *data) {
 	if(bouton._softTouch) {
+		MoTSerial::print("Appui long ", INFO, true);
+		if(MoTBatterie::getStatut() == 0) {
+			MoTLEDRGB::setCouleur(OFF);
+			MoTLEDRGB::setCouleur(GREEN);
+			delay(1000);
+			MoTLEDRGB::setCouleur(OFF);
+		}
+		else if(MoTBatterie::getStatut() == 1) {
+			MoTLEDRGB::setCouleur(OFF);
+			MoTLEDRGB::setCouleur(YELLOW);
+			delay(1000);
+			MoTLEDRGB::setCouleur(OFF);
+		}
+		else {
+			MoTLEDRGB::setCouleur(OFF);
+			MoTLEDRGB::setCouleur(RED);
+			delay(1000);
+			MoTLEDRGB::setCouleur(OFF);
+		}
 		digitalWrite(PIN_DRIVE, LOW);
 	}
 }
