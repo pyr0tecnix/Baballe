@@ -88,9 +88,10 @@ function setFormDisplay(debut, nombreEtat) {
     var _divDelay = document.createElement("div");
     var _divTime = document.createElement("div");
     var _divColor = document.createElement("div");
+    var _divTransition = document.createElement("div");
 
     var _divId_class = document.createAttribute("class");
-    _divId_class.value = "three columns";
+    _divId_class.value = "two columns";
     _divId.setAttributeNode(_divId_class);
     /*On ajoute les éléments à la classe*/
 
@@ -105,7 +106,7 @@ function setFormDisplay(debut, nombreEtat) {
 
     /*Délai avant activation*/
     var _divDelay_class = document.createAttribute("class");
-    _divDelay_class.value = "three columns";
+    _divDelay_class.value = "two columns";
     _divDelay.setAttributeNode(_divDelay_class);
     _html = "<label for=\"baballe_state_delay\">Délai (en ms)</label>";
     _html += "<input type=\"text\" class=\"u-full-width\" id=\"bsd_" + (parseInt(cpt) + 1).toString() + "\" value = \"0\">";
@@ -116,7 +117,7 @@ function setFormDisplay(debut, nombreEtat) {
 
     /*Durée de l'activation*/
     var _divTime_class = document.createAttribute("class");
-    _divTime_class.value = "three columns";
+    _divTime_class.value = "two columns";
     _divTime.setAttributeNode(_divTime_class);
     _html = "<label for=\"baballe_state_time\">Fondu (en ms)</label>";
     _html += "<input type=\"text\" class=\"u-full-width\" id=\"bst_" + (parseInt(cpt) + 1).toString() + "\" value = \"0\">";
@@ -127,7 +128,7 @@ function setFormDisplay(debut, nombreEtat) {
 
     /*Couleur à activer*/
     var _divColor_class = document.createAttribute("class");
-    _divColor_class.value = "three columns";
+    _divColor_class.value = "two columns";
     _divColor.setAttributeNode(_divColor_class);
     _html = "<label for=\"baballe_state_color\">Etat</label>";
     _html += "<select class=\"u-full-width\" id=\"bsc_" + (parseInt(cpt) + 1).toString() + "\">";
@@ -145,7 +146,17 @@ function setFormDisplay(debut, nombreEtat) {
     _divRowForm.appendChild(_divColor);
     _form.appendChild(_divRowForm);
     _form.insertBefore(_divRowForm, document.querySelector("#submit_form"));
-  }
+
+    /*Transition automatique*/
+    var _divTransition_class = document.createAttribute("class");
+    _divTransition_class.value = "two columns";
+    _divTransition.setAttributeNode(_divTransition_class);
+    _html = "<label for=\"baballe_state_transition\">Transition automatique</label>";
+    _html += "<input type=\"checkbox\" class=\"u-full-width\" id=\"bsch_" + (parseInt(cpt) + 1).toString() + "\" value = \"0\">";
+    _divTransition.innerHTML = _html;
+    _divRowForm.appendChild(_divTransition);
+    _form.appendChild(_divRowForm);
+    _form.insertBefore(_divRowForm, document.querySelector("#submit_form"));  }
   console.log(_form);
 }
 
@@ -159,11 +170,12 @@ function formEnregistrerScript() {
   formData["bsn"] = parseInt(document.querySelector("#baballe_state_number").value);
   var _etatDict = {};
   for(var cpt = 0; cpt < formData["bsn"]; cpt++) {
-    var _etat = new Array(3);
+    var _etat = new Array(4);
     var _id = "_" + (cpt + 1).toString();
     _etat[0] = parseInt(document.querySelector("#bsd" + _id).value);
     _etat[1] = parseInt(document.querySelector("#bst" + _id).value);
     _etat[2] = document.querySelector("#bsc" + _id).selectedIndex;
+    _etat[3] = (document.querySelector("#bsch" + _id).checked) ? 1:0;
     _etatDict[cpt] = _etat;
   }
   formData["etats"] = _etatDict;
@@ -214,6 +226,8 @@ function initForm(jsonScript) {
     document.querySelector("#bst_" + _id).value = _jsonScript["etats"][cpt][1];
     /*Remplissage de la couleur*/
     document.querySelector("#bsc_" + _id).selectedIndex = _jsonScript["etats"][cpt][2];
+    /*Remplissage de la transition automatique*/
+    document.querySelector("#bsch_" + _id).checked = _jsonScript["etats"][cpt][3];
   }
 }
 
