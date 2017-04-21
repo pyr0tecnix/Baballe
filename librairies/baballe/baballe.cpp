@@ -33,6 +33,7 @@ void shortPress(void *data) {
 
 void longPress(void *data) {
 	if(bouton._softTouch) {
+		
 		if(MoTBatterie::getStatut() == 0) {
 			MoTLEDRGB::setCouleur(OFF);
 			MoTLEDRGB::setCouleur(GREEN);

@@ -1,7 +1,6 @@
 /*Au chargement de la page on récupère les données*/
 
 
-/*TODO : Ajouter la possibilité de chaîner les états*/
 /*Ces deux variables permettent de caluculer
 le nombre d'états à ajouter ou supprimer*/
 var ancienNombreEtat = 1;
@@ -217,6 +216,7 @@ function initForm(jsonScript) {
   /*Génération du nombre d'états correspondants au script*/
   document.querySelector("#baballe_state_number").value = _jsonScript["bsn"];
   ajouterEtat();
+  ancienNombreEtat = nouveauNombreEtat;
   /*Remplissage des champs avec les données du script*/
   for(var cpt = 0; cpt < nouveauNombreEtat; cpt++) {
     var _id = (cpt +1).toString();
