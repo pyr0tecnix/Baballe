@@ -5,7 +5,7 @@ Dernière modification : 15/10/16
 
 Librairie contenant l'application Baballe
 
-- Version de l'application : 1.1
+- Version de l'application : 1.2
 
 Méthodes
 Publiques
@@ -31,30 +31,6 @@ void shortPress(void *data) {
 	start = true;
 }
 
-void longPress(void *data) {
-	if(bouton._softTouch) {
-		
-		if(MoTBatterie::getStatut() == 0) {
-			MoTLEDRGB::setCouleur(OFF);
-			MoTLEDRGB::setCouleur(GREEN);
-			delay(1000);
-			MoTLEDRGB::setCouleur(OFF);
-		}
-		else if(MoTBatterie::getStatut() == 1) {
-			MoTLEDRGB::setCouleur(OFF);
-			MoTLEDRGB::setCouleur(YELLOW);
-			delay(1000);
-			MoTLEDRGB::setCouleur(OFF);
-		}
-		else {
-			MoTLEDRGB::setCouleur(OFF);
-			MoTLEDRGB::setCouleur(RED);
-			delay(1000);
-			MoTLEDRGB::setCouleur(OFF);
-		}
-		digitalWrite(PIN_DRIVE, LOW);
-	}
-}
 
 void Baballe::init() {
 
@@ -67,9 +43,8 @@ void Baballe::init() {
 	MoTSerial::print("Initialisation de la Baballe..", INFO, true);
 
 	/*Initialisation du bouton*/
-	bouton.init(PIN_BUTTON, true, PIN_DRIVE);
+	bouton.init(PIN_BUTTON);
 	bouton.attachShortPress(shortPress);
-	bouton.attachLongPress(longPress);
 
 	/*Initialisation des LEDs*/
 	MoTLEDRGB::init(PIN_R, PIN_G, PIN_B);
@@ -93,10 +68,25 @@ void Baballe::init() {
 
 	MoTSerial::print("Ok", INFO, true);
 
-	/*On fait clignoter la LED une fois pour indiquer la fin de l'initialisation*/
-	MoTLEDRGB::setCouleur(BLUE);
-	delay(1000);
-	MoTLEDRGB::setCouleur(OFF);
+	/*On fait clignoter la LED une fois pour indiquer la fin de l'initialisation en indiquant également l'état de la batterie*/
+	if(MoTBatterie::getStatut() == 0) {
+		MoTLEDRGB::setCouleur(OFF);
+		MoTLEDRGB::setCouleur(GREEN);
+		delay(1000);
+		MoTLEDRGB::setCouleur(OFF);
+	}
+	else if(MoTBatterie::getStatut() == 1) {
+		MoTLEDRGB::setCouleur(OFF);
+		MoTLEDRGB::setCouleur(YELLOW);
+		delay(1000);
+		MoTLEDRGB::setCouleur(OFF);
+	}
+	else {
+		MoTLEDRGB::setCouleur(OFF);
+		MoTLEDRGB::setCouleur(RED);
+		delay(1000);
+		MoTLEDRGB::setCouleur(OFF);
+	}
 }
 
 /*Lancement de l'application

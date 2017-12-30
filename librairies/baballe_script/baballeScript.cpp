@@ -108,7 +108,6 @@ void BaballeScript::run(){
   MoTWIFI::off();
   /*Redéfinition de la callback*/
   _bouton.attachShortPress(shortPressScript);
-
   while(!exit) {
     switch(BaballeScript::_etat) {
       case BEGIN :
