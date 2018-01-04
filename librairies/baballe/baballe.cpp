@@ -34,14 +34,23 @@ void shortPress(void *data) {
 
 void Baballe::init() {
 
+	const char *_ssid = "Baballe-MoT";
+	const char *_password = "baballe";
+
+
 	/*Initialisation de la liaison série*/
 	MoTSerial::begin(115200);
 	MoTSerial::setVerboseLevel(DEBUG);
 
-	MoTSerial::print("Baballe MoT - version ", INFO, false);
-	MoTSerial::print(VERSION, INFO, true);
-	MoTSerial::print("Initialisation de la Baballe..", INFO, true);
+	/*Initialisation du système de fichier*/
+	MoTStorage::init();
 
+	/*Chargement du Manifeste*/
+	Manifest::load();
+
+	MoTSerial::print("Chargement de la configuration", INFO, true);
+
+	Manifest::print();
 	/*Initialisation du bouton*/
 	bouton.init(PIN_BUTTON);
 	bouton.attachShortPress(shortPress);
@@ -50,14 +59,26 @@ void Baballe::init() {
 	MoTLEDRGB::init(PIN_R, PIN_G, PIN_B);
 
 	/*Initialisation du Wifi*/
-	MoTWIFI::init("Baballe_001", "", AP);
+	if (!MoTConfigWiFiAP::load()) {
+		MoTSerial::print("Démarrage en mode dégradé suite à une erreur de chargement de la configuration AP", INFO, true);
+		MoTWIFI::init(_ssid, _password, AP);
+		/*Initialisation du protocole Bonjour/Zeroconf*/
+		MoTBonjour::init(_ssid);
+	}
+	else {
+		MoTConfigWiFiAP::print();
+		MoTWIFI::init(MoTConfigWiFiAP::getWifiSSID(), MoTConfigWiFiAP::getWifiPassword(), AP);
+		/*Initialisation du protocole Bonjour/Zeroconf*/
+		MoTBonjour::init(MoTConfigWiFiAP::getWifiSSID());
+	}
+
+	/*Initialisation de l'OTA*/
+	MoTOTA::init(&MoTWebserver::_server);
 
 	/*Initialisation du webserver*/
 	BaballeWebserver::init();
 	MoTSerial::print("Webserver Ok", DEBUG, true);
 
-	/*Initialisation du protocole Bonjour/Zeroconf*/
-	MoTBonjour::init("Baballe_001");
 
 	/*Ajout du service HTTP*/
 	MoTBonjour::addService("http", 80, false);

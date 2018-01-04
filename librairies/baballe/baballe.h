@@ -22,7 +22,6 @@ Publiques
 #ifndef baballe
 #define baballe
 
-#define VERSION ((const char*)"1.2")
 
 #define PIN_R 12
 #define PIN_G 13
@@ -48,11 +47,17 @@ Publiques
 /*Gestion de Bonjour/Zeroconf*/
 #include <moTBonjour.h>
 
+/*Gestion de la configuration*/
+#include <moTConfig.h>
+
 /*Gestion du WIFI*/
 #include <moTWIFI.h>
 
 /*Gestion du webserver*/
 #include <baballeWebserver.h>
+
+/*Gestion de l'OTA*/
+#include <moTOTA.h>
 
 /*Gestion de la batterie*/
 #include <moTBatterie.h>

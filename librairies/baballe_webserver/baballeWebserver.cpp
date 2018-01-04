@@ -24,8 +24,8 @@ BaballeWebserver::BaballeWebserver() {}
 
 void BaballeWebserver::init(){
   MoTWebserver::initBegin();
-  _server.on("/getdata", HTTP_POST, handleSendScript);
-  _server.on("/setdata", HTTP_POST, handleReadScript);
+  _server.on("/getscript", HTTP_POST, handleSendScript);
+  _server.on("/setscript", HTTP_POST, handleReadScript);
   MoTWebserver::initEnd();
 }
 

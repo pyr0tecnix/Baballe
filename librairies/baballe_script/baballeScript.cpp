@@ -29,10 +29,6 @@ void shortPressScript(void *data) {
 }
 
 boolean BaballeScript::init(MoTButton btn) {
-  if (!SPIFFS.begin()) {
-    MoTSerial::print("Echec du montage du système de fichier.", ERROR, true);
-    return false;
-  }
   _bouton = btn;
   MoTSerial::print("Ok", INFO, true);
   return true;
@@ -79,7 +75,6 @@ unsigned int BaballeScript::load(){
 
   /*Remplissage du script*/
   unsigned int nbEtats = (unsigned int)_json["bsn"];
-  // _script = new unsigned int*[nbEtats];
   for(unsigned int i = 0; i < nbEtats; i++) {
     _script[i][0] = (unsigned int)_json["etats"][String(i)][0];
     _script[i][1] = (unsigned int)_json["etats"][String(i)][1];
