@@ -100,7 +100,7 @@ void BaballeScript::run(){
   String id = "";
   BaballeScript::_etat = BEGIN;
   /*On désactive le Wifi pour économiser la batterie*/
-  MoTWIFI::off();
+  // MoTWIFI::off();
   /*Redéfinition de la callback*/
   _bouton.attachShortPress(shortPressScript);
   while(!exit) {
