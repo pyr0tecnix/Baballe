@@ -62,14 +62,13 @@ void Baballe::init() {
 	if (!MoTConfigWiFiAP::load()) {
 		MoTSerial::print("Démarrage en mode dégradé suite à une erreur de chargement de la configuration AP", INFO, true);
 		MoTWIFI::init(_ssid, _password, AP);
-		/*Initialisation du protocole Bonjour/Zeroconf*/
-		MoTBonjour::init(_ssid);
+		MDNS.begin(_ssid);
 	}
 	else {
 		MoTConfigWiFiAP::print();
 		MoTWIFI::init(MoTConfigWiFiAP::getWifiSSID(), MoTConfigWiFiAP::getWifiPassword(), AP);
 		/*Initialisation du protocole Bonjour/Zeroconf*/
-		MoTBonjour::init(MoTConfigWiFiAP::getWifiSSID());
+		MDNS.begin(MoTConfigWiFiAP::getWifiSSID());
 	}
 
 	/*Initialisation de l'OTA*/
@@ -81,7 +80,7 @@ void Baballe::init() {
 
 
 	/*Ajout du service HTTP*/
-	MoTBonjour::addService("http", 80, false);
+	MDNS.addService("http", "tcp", 80);
 
 	/*Initialisation du script*/
 	BaballeScript::init(bouton);

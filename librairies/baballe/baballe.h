@@ -26,8 +26,8 @@ Publiques
 #define PIN_R 12
 #define PIN_G 13
 #define PIN_B 14
-#define PIN_BUTTON 5
-#define PIN_DRIVE 4
+#define PIN_BUTTON 4
+#define PIN_DRIVE 5
 
 /*Gestion des commandes générales*/
 #include <moTCommande.h>
@@ -45,7 +45,7 @@ Publiques
 #include <baballeScript.h>
 
 /*Gestion de Bonjour/Zeroconf*/
-#include <moTBonjour.h>
+#include <ESP8266mDNS.h>
 
 /*Gestion de la configuration*/
 #include <moTConfig.h>

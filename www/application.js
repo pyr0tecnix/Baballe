@@ -1,4 +1,10 @@
-/*Au chargement de la page on récupère les données*/
+/*
+application.js
+Dernière modification : 04/01/18
+© Patrice Vieyra - contact@magicofthings.fr
+
+Fichier contenant les fonctions spécifiques à la configuration du script de la Baballe
+*/
 
 
 /*Ces deux variables permettent de caluculer
@@ -6,14 +12,22 @@ le nombre d'états à ajouter ou supprimer*/
 var ancienNombreEtat = 1;
 var nouveauNombreEtat = 1;
 
-function launchJsonRequest() {
+/* ======================================================================
+Fonction: getInitialScript
+Purpose : Appelle les fonctions setForm et addEventListener
+Comments	: Cette fonction est appelée au chargement de la page application.html
+====================================================================== */
+function getInitialScript() {
   console.log("STACK - launchJsonRequest");
   setFormDisplay(0, 1);
+  getData("script", initForm, 'getscript');
   addEventListener();
-  /*Récupération du script*/
-  getData("script");
 }
 
+/* ======================================================================
+Fonction: addEventListener
+Purpose : Ajoute les listeners utilisées dans la page html, formulaire, import et export
+====================================================================== */
 function addEventListener() {
   /*Ajout d'un listener sur la modification du nombre d'état*/
   var _textBoxNumberState = document.querySelector("#baballe_state_number_button");
@@ -31,7 +45,7 @@ function addEventListener() {
   _form.addEventListener("submit", function(event){
     /*Annule la soumission classique du formulaire*/
     event.preventDefault();
-    formEnregistrerScript();
+    sendData(formGetDataScript(), 'setscript');
   });
   /*Ajout d'un listener pour l'exportation du script*/
   var _exportButton = document.querySelector("#export_script");
@@ -156,150 +170,87 @@ function setFormDisplay(debut, nombreEtat) {
     _divRowForm.appendChild(_divTransition);
     _form.appendChild(_divRowForm);
     _form.insertBefore(_divRowForm, document.querySelector("#submit_form"));  }
-  console.log(_form);
-}
-
-function formEnregistrerScript() {
-  console.log("STACK - formEnregistrerScript");
-  var _form = document.querySelector("#modifier_script");
-  var formData = {};
-  var date = new Date();
-
-  formData["date"] = date.toDateString();
-  formData["bsn"] = parseInt(document.querySelector("#baballe_state_number").value);
-  var _etatDict = {};
-  for(var cpt = 0; cpt < formData["bsn"]; cpt++) {
-    var _etat = new Array(4);
-    var _id = "_" + (cpt + 1).toString();
-    _etat[0] = parseInt(document.querySelector("#bsd" + _id).value);
-    _etat[1] = parseInt(document.querySelector("#bst" + _id).value);
-    _etat[2] = document.querySelector("#bsc" + _id).selectedIndex;
-    _etat[3] = (document.querySelector("#bsch" + _id).checked) ? 1:0;
-    _etatDict[cpt] = _etat;
+    console.log(_form);
   }
-  formData["etats"] = _etatDict;
-  console.log(formData);
-  console.log(JSON.stringify(formData));
-  sendData(JSON.stringify(formData));
 
-  /*Le return sert uniquement dans le cas de l'export du script pour l'enregistrement*/
-  return JSON.stringify(formData);
-}
+  function formGetDataScript() {
+    console.log("STACK - formGetDataScript");
+    var _form = document.querySelector("#modifier_script");
+    var formData = {};
+    var date = new Date();
 
-function exportScript() {
-  console.log("STACK - exportScript");
-  var blob = new Blob([formEnregistrerScript()], {type: "application/json"});
-  var url  = URL.createObjectURL(blob);
-  var link = document.createElement("a");
-  link.setAttribute("href", url);
-  link.setAttribute("download", slugify("Baballe_script_" + new Date().toDateString()));
-  document.body.appendChild(link); // Required for FF
-  link.click();
-}
-
-function importScript(files) {
-  console.log("STACK - importScript");
-  var reader = new FileReader();
-  reader.onload = onFileReadComplete;
-  reader.readAsText(files[0]);
-}
-
-/*Initialisation du formulaire avec les données issues d'un import de script*/
-function initForm(jsonScript) {
-  console.log("STACK - initForm");
-  console.log(jsonScript);
-  var _jsonScript = JSON.parse(jsonScript);
-  console.log(_jsonScript);
-  /*Remise à zéro du formulaire*/
-  document.querySelector("#baballe_state_number").value = nouveauNombreEtat;
-  supprimerEtat();
-  /*Génération du nombre d'états correspondants au script*/
-  document.querySelector("#baballe_state_number").value = _jsonScript["bsn"];
-  ajouterEtat();
-  ancienNombreEtat = nouveauNombreEtat;
-  /*Remplissage des champs avec les données du script*/
-  for(var cpt = 0; cpt < nouveauNombreEtat; cpt++) {
-    var _id = (cpt +1).toString();
-    /*Remplissage du délai*/
-    document.querySelector("#bsd_" + _id).value = _jsonScript["etats"][cpt][0];
-    /*Remplissage du fondu*/
-    document.querySelector("#bst_" + _id).value = _jsonScript["etats"][cpt][1];
-    /*Remplissage de la couleur*/
-    document.querySelector("#bsc_" + _id).selectedIndex = _jsonScript["etats"][cpt][2];
-    /*Remplissage de la transition automatique*/
-    document.querySelector("#bsch_" + _id).checked = _jsonScript["etats"][cpt][3];
-  }
-}
-
-/*Fonction appellée à la fin de la lecture du fichier de script*/
-function onFileReadComplete(event) {
-  console.log("STACK - importScript fin");
-  console.log(event.target.result);
-  initForm(event.target.result);
-}
-
-function slugify(text)
-{
-  if (text == "") {
-    text = "defaut";
-  }
-  return text.toString().toLowerCase()
-  .replace(/\s+/g, '-')
-  .replace(/\-\-+/g, '-')
-  .replace(/^-+/, '')
-  .replace(/-+$/, '')
-  .replace(/[ÀÁÂÃÄÅ]/g,"A")
-  .replace(/[àáâãäå]/g,"a")
-  .replace(/[ÈÉÊË]/g,"E")
-  .replace(/[éêèë]/g,"e")
-  .replace(/[ÏÎ]/g,"I")
-  .replace(/[îï]/g,"i");
-}
-
-
-function sendData(request) {
-  var xhr = getXMLHttpRequest();
-  xhr.open('POST', encodeURI('setdata'));
-  xhr.setRequestHeader('contentType', 'application/json');
-  xhr.send(request);
-}
-
-function getData(request){
-  var xhr = getXMLHttpRequest();
-  xhr.open('POST', encodeURI('getdata'));
-  xhr.setRequestHeader('contentType', 'application/json');
-  xhr.onload = function(){
-    try {
-      if(xhr.status == 200) {
-        initForm(xhr.responseText);
-      }
+    formData["date"] = date.toDateString();
+    formData["identifiant_fichier"] = "scriptBaballe";
+    formData["bsn"] = parseInt(document.querySelector("#baballe_state_number").value);
+    var _etatDict = {};
+    for(var cpt = 0; cpt < formData["bsn"]; cpt++) {
+      var _etat = new Array(4);
+      var _id = "_" + (cpt + 1).toString();
+      _etat[0] = parseInt(document.querySelector("#bsd" + _id).value);
+      _etat[1] = parseInt(document.querySelector("#bst" + _id).value);
+      _etat[2] = document.querySelector("#bsc" + _id).selectedIndex;
+      _etat[3] = (document.querySelector("#bsch" + _id).checked) ? 1:0;
+      _etatDict[cpt] = _etat;
     }
-    catch(error) {
-      console.log("Erreur de réception des données : " + error);
-    }
-  };
-  xhr.send(request);
-}
-
-/*Fonction d'instanciation de l'objet XMLHttpRequest*/
-function getXMLHttpRequest() {
-  console.log("STACK - getXMLHttpRequest");
-  var xhr = null;
-
-  if (window.XMLHttpRequest || window.ActiveXObject) {
-    if (window.ActiveXObject) {
-      try {
-        xhr = new ActiveXObject("Msxml2.XMLHTTP");
-      } catch(e) {
-        xhr = new ActiveXObject("Microsoft.XMLHTTP");
-      }
-    } else {
-      xhr = new XMLHttpRequest();
-    }
-  } else {
-    alert("Votre navigateur ne supporte pas l'objet XMLHTTPRequest...");
-    return null;
+    formData["etats"] = _etatDict;
+    return JSON.stringify(formData);
   }
 
-  return xhr;
-}
+
+  function exportScript() {
+    console.log("STACK - exportScript");
+    var blob = new Blob([formGetDataScript()], {type: "application/json"});
+    var url  = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", slugify("Baballe_script_" + new Date().toDateString()));
+    document.body.appendChild(link); // Required for FF
+    link.click();
+  }
+
+  function importScript(files) {
+    console.log("STACK - importScript");
+    var reader = new FileReader();
+    reader.onload = onFileReadComplete;
+    reader.readAsText(files[0]);
+  }
+  /* ======================================================================
+  Fonction: onFileReadComplete
+  Purpose : Fonction permettant d'utiliser les données lues dans le fichier importé
+  Input 	: Evenement de fin de lecture du fichier
+  Comments	: Cette fonction est couplée à la fonction importFile, située dans le
+  fichier import-export.js
+  ====================================================================== */
+  function onFileReadComplete(event) {
+    console.log("STACK - import fin");
+    console.log(event.target.result);
+    initForm(event.target.result);
+  }
+
+
+  /*Initialisation du formulaire avec les données issues d'un import de script*/
+  function initForm(jsonScript) {
+    console.log("STACK - initForm");
+    console.log(jsonScript);
+    var _jsonScript = JSON.parse(jsonScript);
+    console.log(_jsonScript);
+    /*Remise à zéro du formulaire*/
+    document.querySelector("#baballe_state_number").value = nouveauNombreEtat;
+    supprimerEtat();
+    /*Génération du nombre d'états correspondants au script*/
+    document.querySelector("#baballe_state_number").value = _jsonScript["bsn"];
+    ajouterEtat();
+    ancienNombreEtat = nouveauNombreEtat;
+    /*Remplissage des champs avec les données du script*/
+    for(var cpt = 0; cpt < nouveauNombreEtat; cpt++) {
+      var _id = (cpt +1).toString();
+      /*Remplissage du délai*/
+      document.querySelector("#bsd_" + _id).value = _jsonScript["etats"][cpt][0];
+      /*Remplissage du fondu*/
+      document.querySelector("#bst_" + _id).value = _jsonScript["etats"][cpt][1];
+      /*Remplissage de la couleur*/
+      document.querySelector("#bsc_" + _id).selectedIndex = _jsonScript["etats"][cpt][2];
+      /*Remplissage de la transition automatique*/
+      document.querySelector("#bsch_" + _id).checked = _jsonScript["etats"][cpt][3];
+    }
+  }
